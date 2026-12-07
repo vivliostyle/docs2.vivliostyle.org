@@ -33,7 +33,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
     "@vivliostyle/vfm": "^2.7.2",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3"
   },
