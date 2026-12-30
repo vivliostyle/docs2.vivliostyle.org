@@ -1,6 +1,7 @@
 // Vivliostyle doc watch
 // 対象リポジトリで前日（JST の暦日）に公開されたリリースのうち、docs/（または doc/）の変更を
-// 含むものがあれば Slack に1通で報告する。該当が無い日は何も送らない。
+// 含むものを Slack に1通で報告する。該当が無い日も「なし」と1行で送る。
+// 通知が来ないときに、該当が無いのか、この仕組みが止まっているのかを見分けられるようにするため。
 // 個々のコミットの通知は Slack の #github-notify に任せ、ここではリリースだけを見る。
 //
 // 「docs の変更を含む」とは、同じパッケージの1つ前のリリースからそのリリースまでの差分に、
@@ -9,7 +10,7 @@
 //
 // 環境変数
 //   GITHUB_TOKEN       API のレート制限緩和用（Actions の GITHUB_TOKEN で足りる）
-//   SLACK_WEBHOOK_URL  Slack Incoming Webhook。送るものがあるのに未設定なら exit 1
+//   SLACK_WEBHOOK_URL  Slack Incoming Webhook。未設定なら exit 1（DRY_RUN のときを除く）
 //   TARGET_DATE        対象日 YYYY-MM-DD（JST）。空なら実行時点の前日
 //   DRY_RUN            "1" なら Slack に送らず標準出力のみ
 
@@ -123,15 +124,12 @@ async function main() {
     }
   }
 
-  if (!hits.length && !failed.length) {
-    console.log(`${date}（JST）: docs の変更を含むリリースなし。送信しない`);
-    return;
-  }
-
   const lines = [
     hits.length
       ? `*Vivliostyle doc watch* ${date}（JST）に公開された、docs の変更を含むリリース`
-      : `*Vivliostyle doc watch* ${date}（JST）: 確認できたリポジトリには docs の変更を含むリリースなし`,
+      : failed.length
+        ? `*Vivliostyle doc watch* ${date}（JST）: 確認できたリポジトリには docs の変更を含むリリースなし`
+        : `*Vivliostyle doc watch* ${date}（JST）: docs の変更を含むリリースなし`,
   ];
   for (const h of hits) {
     lines.push('', `*${esc(h.repo)}* <${h.r.html_url}|${esc(h.r.tag_name)}>`);
