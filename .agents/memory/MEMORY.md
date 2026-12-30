@@ -28,6 +28,7 @@
 - [Dependabotのlockfileがnpm 10系で落ちる](project_dependabot_lockfile_npm_mismatch.md) — CIのnpmと世代が違い `npm ci` が失敗。`npx npm@10.9.0 install --package-lock-only` で作り直す
 
 - [レビュー返信にも AI の関与を表示する](review-reply-ai-disclosure.md) — 使用した道具とモデル、人と AI の役割、確認状況を明記する。
+- [見張りの通知は、該当が無い日も送る](doc-watch-notify-every-day.md) — 通知が来ないと、動いているのか止まっているのか分からない。作り直す前に実行履歴を見る。
 
 ## ハンドオフの参照先
 
